@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Заказ — сухие завтраки</title>
+<meta name="color-scheme" content="light dark">
+<style>
+  :root{ --bg:#0b0c0f; --card:#12141a; --text:#e8eaf0; --muted:#a9b0bd; --brand:#25D366; --accent:#ff4f8b; --line:#1f2330; }
+  @media (prefers-color-scheme: light){ :root{ --bg:#f6f7fb; --card:#ffffff; --text:#111827; --muted:#596173; --line:#e6e8ef; } }
+  *{box-sizing:border-box}
+  body{ margin:0; background:var(--bg); color:var(--text);
+        font-family:-apple-system,system-ui,Segoe UI,Roboto,Helvetica,Arial; line-height:1.45; }
+  .wrap{max-width:980px; margin:0 auto; padding:16px; padding-bottom:16px;}
+  h1{font-size:22px; margin:8px 0 12px}
+  .note{background: color-mix(in hsl, var(--brand) 10%, transparent);
+        border:1px solid var(--line); padding:14px; border-radius:14px; margin:6px 0 14px}
+  .table{background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden}
+  .row{display:grid; grid-template-columns: 1.2fr 0.9fr 0.6fr 0.6fr; align-items:center; gap:12px; padding:14px 12px; border-top:1px solid var(--line)}
+  .row.head{font-weight:700}
+  .row:first-child{border-top:none}
+  .title{font-weight:600}
+  .muted{color:var(--muted); font-size:13px}
+  input[type="number"], input[type="text"]{
+    width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:transparent; color:var(--text);
+    font-size:16px; -webkit-appearance:none; appearance:none;
+  }
+  input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+  .price{color:var(--accent); font-weight:800}
+  .totals{display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; padding:16px 0 6px}
+  .totals .pill{background:var(--card); border:1px solid var(--line); padding:10px 14px; border-radius:999px}
+  .pay{font-size:22px; font-weight:800}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; margin-top:10px}
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:10px; background:var(--brand); color:#0e3020; font-weight:800;
+        padding:14px 18px; border-radius:14px; border:none; width:100%; cursor:pointer; font-size:16px; }
+  .btn.secondary{background:#3d4453; color:#eef2ff}
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  @media (max-width:720px){ .row{grid-template-columns:1fr} .row.head{display:none} }
+  footer{color:var(--muted); font-size:12px; text-align:center; padding:24px 0}
+  .small{font-size:12px}
+  .brand{font-weight:800}
+  .warn{background:#7a1b1b; color:#fff; padding:10px 12px; border-radius:10px; display:none; margin:8px 0}
+  .bar{position:sticky; bottom:0; left:0; right:0; backdrop-filter:saturate(180%) blur(10px);
+       background:color-mix(in hsl, var(--bg) 70%, transparent); padding:12px; display:none; border-top:1px solid var(--line);}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Готовые сухие завтраки — заказ</h1>
+
+    <div class="bar" id="openInSafariBar">
+      <div style="display:flex; gap:8px; align-items:center; justify-content:space-between;">
+        <div class="small">Этот файл открыт в «Просмотре». Нажмите, чтобы открыть в Safari — тогда расчёты заработают.</div>
+        <button class="btn" id="openInSafariBtn" style="width:auto; white-space:nowrap;">Открыть в Safari</button>
+      </div>
+    </div>
+
+    <div class="note small">
+      Цена: 25 ₽/шт. В коробе 12 шт (короб = 300 ₽). Короб №16 — 380×290×200 мм, 0.02204 м³/короб.
+    </div>
+
+    <div class="table">
+      <div class="row head"><div>Позиция</div><div>Фасовка</div><div>Цена</div><div>Коробов</div></div>
+
+      <div class="row">
+        <div>
+          <div class="title">Колетчики — готовые сухие завтраки</div>
+          <div class="muted small">Пластиковые стаканы</div>
+          <div class="muted small">1 короб = 12 шт • ~300 ₽ • 0.02204 м³</div>
+        </div>
+        <div>60 г (в коробе 12 шт)</div>
+        <div><span class="price">25 ₽</span></div>
+        <div><input type="number" min="0" step="1" value="0" class="boxes" aria-label="Коробов — Колетчики" inputmode="numeric"/></div>
+      </div>
+
+      <div class="row">
+        <div>
+          <div class="title">Шоколадные шарики — готовые сухие завтраки</div>
+          <div class="muted small">Пластиковые стаканы</div>
+          <div class="muted small">1 короб = 12 шт • ~300 ₽ • 0.02204 м³</div>
+        </div>
+        <div>60 г (в коробе 12 шт)</div>
+        <div><span class="price">25 ₽</span></div>
+        <div><input type="number" min="0" step="1" value="0" class="boxes" aria-label="Коробов — Шоколадные шарики" inputmode="numeric"/></div>
+      </div>
+    </div>
+
+    <div class="totals">
+      <div class="pill">Всего коробов: <b id="totalBoxes">0</b></div>
+      <div class="pill">Штучно: <b id="totalUnits">0</b> шт</div>
+      <div class="pill">Объём: <b id="totalVolume">0.00000</b> м³</div>
+      <div class="pay">Сумма к оплате: <span id="totalSum">0</span> ₽</div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 8px">Данные покупателя</h3>
+      <div class="grid-2">
+        <input id="clientName" placeholder="Имя" autocapitalize="words" />
+        <input id="clientCompany" placeholder="Компания (необязательно)" />
+      </div>
+      <div class="grid-2" style="margin-top:8px">
+        <input id="clientPhone" placeholder="Телефон +7 (___) ___-__-__" inputmode="tel" />
+        <input id="clientCity" placeholder="Город / адрес" />
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 12px">Отправка заказа</h3>
+      <button class="btn" id="sendBtn">Отправить в WhatsApp</button>
+      <div class="small muted" style="margin-top:8px">Откроется WhatsApp с сообщением на +7 928 842‑48‑39.</div>
+    </div>
+
+    <footer>
+      <div>Получатель: <span class="brand">+7 928 842‑48‑39</span></div>
+    </footer>
+  </div>
+
+<script>
+(function(){
+  // Детект «Просмотра» Файлов / sandbox без JS прав
+  function isFilesPreview(){
+    try{
+      // В режиме Просмотра нет адресной строки Safari; часто origin = "null" и protocol = "file:"
+      const proto = location.protocol;
+      const origin = location.origin;
+      // Встраивание в системный просмотр часто работает как уникальный веб-вью без history.length
+      const embedded = (window.top !== window.self); // иногда true
+      return proto === 'file:' || origin === 'null' || embedded;
+    }catch{ return true; }
+  }
+
+  const bar = document.getElementById('openInSafariBar');
+  const openBtn = document.getElementById('openInSafariBtn');
+
+  if (isFilesPreview()){
+    // Показать панель и кнопкой попросить открыть в Safari
+    bar.style.display = 'block';
+    if (openBtn){
+      openBtn.addEventListener('click', ()=>{
+        try {
+          // Трюк: через data URL с location.href — Safari откроет как страницу
+          const html = document.documentElement.outerHTML;
+          const blob = new Blob([html], {type:'text/html'});
+          const url = URL.createObjectURL(blob);
+          location.href = url; // передаём управление движку Safari
+        } catch {
+          alert('Пожалуйста, нажмите «Поделиться» → «Открыть в Safari», затем добавьте «На экран Домой».');
+        }
+      });
+    }
+  }
+
+  // Параметры
+  const unitPriceRub = 25;
+  const unitsPerBox = 12;
+  const boxVolumeM3 = 0.02204;
+  const whatsappPhone = '79288424839';
+
+  const $ = (s,p=document)=>p.querySelector(s);
+  const $$ = (s,p=document)=>Array.prototype.slice.call(p.querySelectorAll(s));
+
+  function recalc(){
+    let boxes = 0;
+    $$('.boxes').forEach(i=>{
+      const v = Math.max(0, parseInt(i.value||'0',10) || 0);
+      i.value = String(v);
+      boxes += v;
+    });
+    const units = boxes * unitsPerBox;
+    const sum   = units * unitPriceRub;
+    const vol   = boxes * boxVolumeM3;
+
+    $('#totalBoxes').textContent = boxes;
+    $('#totalUnits').textContent = units;
+    $('#totalSum').textContent   = (sum||0).toLocaleString('ru-RU');
+    $('#totalVolume').textContent= (vol||0).toFixed(5);
+  }
+
+  function buildMessage(){
+    const lines = ['Заказ сухих завтраков',''];
+    let boxesTotal = 0;
+    $$('.boxes').forEach(inp=>{
+      const v = parseInt(inp.value||'0',10)||0;
+      if(!v) return;
+      boxesTotal += v;
+      const name = inp.closest('.row').querySelector('.title')?.textContent?.trim() || 'Товар';
+      lines.push(`• ${name} — коробов: ${v} (шт: ${v*unitsPerBox})`);
+    });
+    const units = boxesTotal * unitsPerBox;
+    const sum = units * unitPriceRub;
+    const volume = (boxesTotal * boxVolumeM3).toFixed(5);
+    lines.push('', `Итого: коробов ${boxesTotal}, штук ${units}, объём ${volume} м³`);
+    lines.push(`Сумма к оплате: ${sum} ₽`, '');
+    const name = ($('#clientName')?.value||'').trim();
+    const company = ($('#clientCompany')?.value||'').trim();
+    const phone = ($('#clientPhone')?.value||'').trim();
+    const city = ($('#clientCity')?.value||'').trim();
+    if(name) lines.push(`Контакт: ${name}`);
+    if(company) lines.push(`Компания: ${company}`);
+    if(phone) lines.push(`Телефон: ${phone}`);
+    if(city) lines.push(`Город/адрес: ${city}`);
+    return lines.join('\n');
+  }
+
+  function openWhatsApp(){
+    const msg = encodeURIComponent(buildMessage());
+    const to = whatsappPhone.replace(/[^\d]/g,'');
+    const url = `https://wa.me/${to}?text=${msg}`;
+    try { window.location.href = url; } catch { window.open(url, '_blank'); }
+  }
+
+  function init(){
+    $$('.boxes').forEach(i=>{
+      i.addEventListener('input', recalc, {passive:true});
+      i.addEventListener('change', recalc, {passive:true});
+    });
+    document.getElementById('sendBtn').addEventListener('click', openWhatsApp, {passive:true});
+    recalc();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+</body>
+</html>
